@@ -1,0 +1,133 @@
+{
+  "experiencia": [
+    {
+      "puesto": "Preparador Físico – Sub 20 y Plantel Principal Futsal",
+      "lugar": "Club Nacional de Football",
+      "desde": "2025-10",
+      "hasta": "",
+      "actual": true,
+      "detalle": "Preparación física de la Sub 20 y del plantel principal de futsal.",
+      "logro": "Copa Libertadores de Futsal 2026",
+      "tags": [
+        "Futsal",
+        "Primera división",
+        "Formativas"
+      ]
+    },
+    {
+      "puesto": "Preparador Físico – Plantel Principal",
+      "lugar": "Club Atlético Tabaré · LDA 2025",
+      "desde": "2025-04",
+      "hasta": "2025-09",
+      "actual": false,
+      "detalle": "",
+      "logro": "",
+      "tags": [
+        "Básquetbol",
+        "Primera división"
+      ]
+    },
+    {
+      "puesto": "Entrenador Personal",
+      "lugar": "Joaquín Piquerez · Jugador de Palmeiras",
+      "desde": "2024-06",
+      "hasta": "",
+      "actual": true,
+      "detalle": "Entrenamiento individualizado de un futbolista profesional.",
+      "logro": "",
+      "tags": [
+        "Personalizado"
+      ]
+    },
+    {
+      "puesto": "Preparador Físico – Formativas",
+      "lugar": "Club Atlético Bohemios",
+      "desde": "2024-02",
+      "hasta": "",
+      "actual": true,
+      "detalle": "Preparación física de las categorías U12, U14, U16, U18 y U20.",
+      "logro": "",
+      "tags": [
+        "Básquetbol",
+        "Formativas"
+      ]
+    },
+    {
+      "puesto": "Preparador Físico – Plantel Principal",
+      "lugar": "Club Social y Deportivo Urupan · Liga Uruguaya de Basketball",
+      "desde": "2023-08",
+      "hasta": "2024-05",
+      "actual": false,
+      "detalle": "",
+      "logro": "",
+      "tags": [
+        "Básquetbol",
+        "Primera división"
+      ]
+    },
+    {
+      "puesto": "Preparador Físico – Plantel Principal",
+      "lugar": "Club Atlético Tabaré · Metro 2023",
+      "desde": "2023-05",
+      "hasta": "2023-10",
+      "actual": false,
+      "detalle": "",
+      "logro": "",
+      "tags": [
+        "Básquetbol",
+        "Primera división"
+      ]
+    },
+    {
+      "puesto": "Preparador Físico – Performance",
+      "lugar": "Lift Pro Action",
+      "desde": "2022-08",
+      "hasta": "2024-05",
+      "actual": false,
+      "detalle": "Preparación física de jugadores de alto rendimiento.",
+      "logro": "",
+      "tags": [
+        "Personalizado"
+      ]
+    },
+    {
+      "puesto": "Preparador Físico – Selecciones U18",
+      "lugar": "Federación Uruguaya de Basketball",
+      "desde": "2022-01",
+      "hasta": "2022-04",
+      "actual": false,
+      "detalle": "Selecciones U18 masculina y femenina.",
+      "logro": "",
+      "tags": [
+        "Básquetbol",
+        "Formativas"
+      ]
+    },
+    {
+      "puesto": "Preparador Físico de Básquetbol",
+      "lugar": "San Telmo Rápido Sport",
+      "desde": "2020-12",
+      "hasta": "2023-10",
+      "actual": false,
+      "detalle": "Infantiles, Cadetes, Juveniles, U21 y Primera División (DTA 2021 – Metro 2022).",
+      "logro": "",
+      "tags": [
+        "Básquetbol",
+        "Formativas",
+        "Primera división"
+      ]
+    },
+    {
+      "puesto": "Profesor de Sala de Musculación",
+      "lugar": "San Telmo Rápido Sport",
+      "desde": "2020-03",
+      "hasta": "2023-10",
+      "actual": false,
+      "detalle": "",
+      "logro": "",
+      "tags": [
+        "Personalizado"
+      ]
+    }
+  ]
+}

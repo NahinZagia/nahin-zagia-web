@@ -1,0 +1,46 @@
+{
+  "educacion": [
+    {
+      "titulo": "Máster en Alto Rendimiento en Baloncesto",
+      "lugar": "Academia ASSESSPORT",
+      "fecha": "Febrero – Diciembre 2026"
+    },
+    {
+      "titulo": "Licenciatura en Educación Física",
+      "lugar": "Instituto Superior de Educación Física (ISEF)",
+      "fecha": "Generación 2017"
+    }
+  ],
+  "cursos": [
+    {
+      "titulo": "Certificación en Fuerza y Acondicionamiento",
+      "lugar": "Academia Sport & Science · Docentes: Santiago Alfaro / Federico Izeta",
+      "fecha": "Jun – Nov 2024"
+    },
+    {
+      "titulo": "Congreso: La Preparación Física en los Deportes de Equipo",
+      "lugar": "Método Francisco Seirul-lo · Mag. Xesco Espar",
+      "fecha": "Oct 2023"
+    },
+    {
+      "titulo": "Congreso: El Deporte y sus Ciencias. Innovación y Deporte",
+      "lugar": "UCA Puerto Madero, Buenos Aires",
+      "fecha": "Abr 2023"
+    },
+    {
+      "titulo": "Curso Específico de Entrenamiento de la Élite",
+      "lugar": "Lift Pro Action · Docente: Tabaré Papariello",
+      "fecha": "Dic 2021"
+    },
+    {
+      "titulo": "Especialización en Entrenamiento de Fuerza en Deportes de Equipo",
+      "lugar": "Instituto Internacional de Ciencias del Ejercicio Físico y Salud (IICEFS), Argentina",
+      "fecha": "Jul 2021"
+    },
+    {
+      "titulo": "Entrenamiento de la Fuerza Infanto-Juvenil",
+      "lugar": "Academia de Profesionales · Dictado por Leandro Pose",
+      "fecha": "Jun – Dic 2020"
+    }
+  ]
+}

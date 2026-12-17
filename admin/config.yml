@@ -1,0 +1,137 @@
+# Panel de edición de la página de Nahin Zagia (Decap CMS)
+# Repositorio de GitHub de Nahin.
+backend:
+  name: github
+  repo: NahinZagia/nahin-zagia-web
+  branch: main
+  commit_messages:
+    update: "Actualizo {{slug}} desde el panel"
+    uploadMedia: "Subo {{path}}"
+    deleteMedia: "Borro {{path}}"
+
+# Solo para probar en la computadora (npx decap-server). En internet se ignora.
+local_backend: true
+
+locale: es
+site_url: /
+display_url: /
+logo_url: /img/foto.jpg
+media_folder: img
+public_folder: /img
+
+collections:
+  - name: contenido
+    label: Contenido de la página
+    editor: { preview: false }
+    files:
+
+      # ------------------------------------------------------------ GENERAL
+      - name: general
+        label: "Datos generales y contacto"
+        file: datos/general.json
+        fields:
+          - { name: nombre, label: "Nombre", widget: string }
+          - { name: rol, label: "Cargo (debajo del nombre)", widget: string }
+          - { name: subtitulo, label: "Subtítulo (títulos)", widget: string }
+          - { name: foto, label: "Foto de perfil", widget: image, hint: "Ideal: foto cuadrada, de frente. Se usa en la web y en el CV." }
+          - name: contacto
+            label: Contacto
+            widget: object
+            collapsed: false
+            fields:
+              - { name: telefono, label: "Teléfono (como se muestra)", widget: string }
+              - { name: whatsapp, label: "WhatsApp (solo números, con 598)", widget: string, pattern: ['^[0-9]+$', "Solo números, sin + ni espacios. Ej: 59891212273"] }
+              - { name: email, label: "Email", widget: string }
+              - { name: ciudad, label: "Ciudad", widget: string }
+              - { name: direccion, label: "Dirección (solo sale en el CV)", widget: string, required: false }
+              - { name: instagram, label: "Instagram (sin @, opcional)", widget: string, required: false }
+          - { name: perfil, label: "Perfil profesional", widget: text }
+          - name: especialidades
+            label: "Especialidades (etiquetas debajo del perfil)"
+            widget: list
+            field: { name: especialidad, label: Especialidad, widget: string }
+          - name: destacados
+            label: "Números destacados (portada)"
+            widget: list
+            max: 4
+            summary: "{{fields.numero}} · {{fields.texto}}"
+            fields:
+              - { name: numero, label: "Número / dato grande", widget: string }
+              - { name: texto, label: "Texto debajo", widget: string }
+
+      # -------------------------------------------------------- EXPERIENCIA
+      - name: experiencia
+        label: "Experiencia laboral"
+        file: datos/experiencia.json
+        fields:
+          - name: experiencia
+            label: Trabajos
+            label_singular: trabajo
+            widget: list
+            add_to_top: true
+            hint: "Se ordenan solos por fecha en la página. Usá 'Agregar trabajo' para sumar uno nuevo."
+            summary: "{{fields.puesto}} — {{fields.lugar}}"
+            fields:
+              - { name: puesto, label: "Puesto", widget: string, hint: "Ej: Preparador Físico – Plantel Principal" }
+              - { name: lugar, label: "Club / lugar", widget: string, hint: "Ej: Club Nacional de Football" }
+              - { name: desde, label: "Desde (año-mes)", widget: string, hint: "Formato AAAA-MM. Ej: octubre de 2025 = 2025-10", pattern: ['^[0-9]{4}-(0[1-9]|1[0-2])$', "Escribilo como AAAA-MM, por ejemplo 2025-10"] }
+              - { name: actual, label: "¿Sigue trabajando ahí?", widget: boolean, default: false }
+              - { name: hasta, label: "Hasta (año-mes, vacío si sigue)", widget: string, required: false, hint: "Formato AAAA-MM. Ej: 2025-09", pattern: ['^([0-9]{4}-(0[1-9]|1[0-2]))?$', "Escribilo como AAAA-MM, o dejalo vacío"] }
+              - { name: detalle, label: "Descripción (opcional)", widget: string, required: false }
+              - { name: logro, label: "Logro destacado (opcional, sale con trofeo)", widget: string, required: false }
+              - name: tags
+                label: "Filtros"
+                widget: select
+                multiple: true
+                required: false
+                options: ["Básquetbol", "Futsal", "Fútbol", "Formativas", "Primera división", "Selección", "Personalizado"]
+
+      # --------------------------------------------------------- FORMACIÓN
+      - name: formacion
+        label: "Formación y cursos"
+        file: datos/formacion.json
+        fields:
+          - name: educacion
+            label: "Títulos"
+            label_singular: título
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { name: titulo, label: "Título", widget: string }
+              - { name: lugar, label: "Institución", widget: string }
+              - { name: fecha, label: "Fecha (texto libre)", widget: string, hint: "Ej: Generación 2017" }
+          - name: cursos
+            label: "Cursos y congresos"
+            label_singular: curso
+            widget: list
+            add_to_top: true
+            summary: "{{fields.titulo}} ({{fields.fecha}})"
+            fields:
+              - { name: titulo, label: "Nombre del curso", widget: string }
+              - { name: lugar, label: "Institución / docente", widget: string }
+              - { name: fecha, label: "Fecha (texto libre)", widget: string, hint: "Ej: Jun – Nov 2024" }
+
+      # ------------------------------------------- IDIOMAS Y REFERENCIAS
+      - name: extra
+        label: "Idiomas y referencias"
+        file: datos/extra.json
+        fields:
+          - name: idiomas
+            label: Idiomas
+            label_singular: idioma
+            widget: list
+            summary: "{{fields.idioma}} – {{fields.nivel}}"
+            fields:
+              - { name: idioma, label: "Idioma", widget: string }
+              - { name: nivel, label: "Nivel", widget: string }
+              - { name: porcentaje, label: "Barra (0 a 100)", widget: number, value_type: int, min: 0, max: 100 }
+          - name: referencias
+            label: Referencias
+            label_singular: referencia
+            widget: list
+            summary: "{{fields.nombre}} – {{fields.rol}}"
+            fields:
+              - { name: nombre, label: "Nombre", widget: string }
+              - { name: rol, label: "Rol", widget: string }
+              - { name: lugar, label: "Club (opcional)", widget: string, required: false }
+              - { name: telefono, label: "Teléfono", widget: string, required: false }

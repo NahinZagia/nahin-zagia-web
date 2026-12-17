@@ -1,0 +1,41 @@
+{
+  "nombre": "Nahin Zagia",
+  "rol": "Preparador Físico",
+  "subtitulo": "Lic. en Educación Física · Máster en Alto Rendimiento en Baloncesto",
+  "foto": "/img/foto.jpg",
+  "contacto": {
+    "telefono": "+598 91 212 273",
+    "whatsapp": "59891212273",
+    "email": "nahinz290896@gmail.com",
+    "ciudad": "Montevideo, Uruguay",
+    "direccion": "Diego Pereyra 1021, Montevideo",
+    "instagram": ""
+  },
+  "perfil": "Licenciado en Educación Física y preparador físico con amplia experiencia en básquetbol profesional y futsal de élite. Especializado en desarrollo del deportista, optimización del rendimiento, prevención de lesiones, readaptación y planificación física a largo plazo, tanto en formativas como en planteles principales. Actualmente se desempeña en Club Nacional de Football (Sub 20 y Plantel Principal de Futsal), con participación en la Copa Libertadores de Futsal 2026.",
+  "especialidades": [
+    "Desarrollo del deportista",
+    "Optimización del rendimiento",
+    "Prevención de lesiones",
+    "Readaptación / Return to play",
+    "Planificación a largo plazo",
+    "Entrenamiento de la fuerza"
+  ],
+  "destacados": [
+    {
+      "numero": "6+",
+      "texto": "años de experiencia"
+    },
+    {
+      "numero": "7",
+      "texto": "clubes e instituciones"
+    },
+    {
+      "numero": "U12 → 1ª",
+      "texto": "de formativas a primera"
+    },
+    {
+      "numero": "2026",
+      "texto": "Copa Libertadores de Futsal"
+    }
+  ]
+}

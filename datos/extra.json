@@ -1,0 +1,40 @@
+{
+  "idiomas": [
+    {
+      "idioma": "Español",
+      "nivel": "Nativo",
+      "porcentaje": 100
+    },
+    {
+      "idioma": "Inglés",
+      "nivel": "B2 · First Certificate in English (FCE)",
+      "porcentaje": 70
+    }
+  ],
+  "referencias": [
+    {
+      "nombre": "Tabaré Papariello",
+      "rol": "Preparador Físico",
+      "lugar": "Cruzeiro Esporte Clube",
+      "telefono": "+598 99 161 922"
+    },
+    {
+      "nombre": "Diego Palacios",
+      "rol": "Director Técnico",
+      "lugar": "",
+      "telefono": "+598 99 153 215"
+    },
+    {
+      "nombre": "Nicolás Scarabino",
+      "rol": "Director Técnico",
+      "lugar": "Club Atlético Tabaré",
+      "telefono": "+598 94 450 619"
+    },
+    {
+      "nombre": "Santiago Segovia",
+      "rol": "Director Técnico",
+      "lugar": "Club Atlético Bohemios",
+      "telefono": "+598 98 131 588"
+    }
+  ]
+}
