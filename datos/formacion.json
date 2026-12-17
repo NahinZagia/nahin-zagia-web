@@ -3,44 +3,120 @@
     {
       "titulo": "Máster en Alto Rendimiento en Baloncesto",
       "lugar": "Academia ASSESSPORT",
-      "fecha": "Febrero – Diciembre 2026"
+      "fecha": "Febrero – Diciembre 2026",
+      "en": {
+        "titulo": "Master's in High Performance Basketball",
+        "fecha": "February – December 2026"
+      },
+      "pt": {
+        "titulo": "Mestrado em Alto Rendimento no Basquete",
+        "fecha": "Fevereiro – Dezembro 2026"
+      }
     },
     {
       "titulo": "Licenciatura en Educación Física",
       "lugar": "Instituto Superior de Educación Física (ISEF)",
-      "fecha": "Generación 2017"
+      "fecha": "Generación 2017",
+      "en": {
+        "titulo": "B.Sc. in Physical Education",
+        "lugar": "Higher Institute of Physical Education (ISEF)",
+        "fecha": "Class of 2017"
+      },
+      "pt": {
+        "titulo": "Licenciatura em Educação Física",
+        "lugar": "Instituto Superior de Educação Física (ISEF)",
+        "fecha": "Turma de 2017"
+      }
     }
   ],
   "cursos": [
     {
       "titulo": "Certificación en Fuerza y Acondicionamiento",
       "lugar": "Academia Sport & Science · Docentes: Santiago Alfaro / Federico Izeta",
-      "fecha": "Jun – Nov 2024"
+      "fecha": "Jun – Nov 2024",
+      "en": {
+        "titulo": "Strength and Conditioning Certification",
+        "lugar": "Academia Sport & Science · Instructors: Santiago Alfaro / Federico Izeta",
+        "fecha": "Jun – Nov 2024"
+      },
+      "pt": {
+        "titulo": "Certificação em Força e Condicionamento",
+        "lugar": "Academia Sport & Science · Professores: Santiago Alfaro / Federico Izeta",
+        "fecha": "Jun – Nov 2024"
+      }
     },
     {
       "titulo": "Congreso: La Preparación Física en los Deportes de Equipo",
       "lugar": "Método Francisco Seirul-lo · Mag. Xesco Espar",
-      "fecha": "Oct 2023"
+      "fecha": "Oct 2023",
+      "en": {
+        "titulo": "Congress: Physical Preparation in Team Sports",
+        "lugar": "Francisco Seirul-lo Method · Xesco Espar, M.Sc.",
+        "fecha": "Oct 2023"
+      },
+      "pt": {
+        "titulo": "Congresso: A Preparação Física nos Esportes Coletivos",
+        "lugar": "Método Francisco Seirul-lo · Me. Xesco Espar",
+        "fecha": "Out 2023"
+      }
     },
     {
       "titulo": "Congreso: El Deporte y sus Ciencias. Innovación y Deporte",
       "lugar": "UCA Puerto Madero, Buenos Aires",
-      "fecha": "Abr 2023"
+      "fecha": "Abr 2023",
+      "en": {
+        "titulo": "Congress: Sport and its Sciences. Innovation and Sport",
+        "fecha": "Apr 2023"
+      },
+      "pt": {
+        "titulo": "Congresso: O Esporte e suas Ciências. Inovação e Esporte",
+        "fecha": "Abr 2023"
+      }
     },
     {
       "titulo": "Curso Específico de Entrenamiento de la Élite",
       "lugar": "Lift Pro Action · Docente: Tabaré Papariello",
-      "fecha": "Dic 2021"
+      "fecha": "Dic 2021",
+      "en": {
+        "titulo": "Elite Training Course",
+        "lugar": "Lift Pro Action · Instructor: Tabaré Papariello",
+        "fecha": "Dec 2021"
+      },
+      "pt": {
+        "titulo": "Curso Específico de Treinamento de Elite",
+        "lugar": "Lift Pro Action · Professor: Tabaré Papariello",
+        "fecha": "Dez 2021"
+      }
     },
     {
       "titulo": "Especialización en Entrenamiento de Fuerza en Deportes de Equipo",
       "lugar": "Instituto Internacional de Ciencias del Ejercicio Físico y Salud (IICEFS), Argentina",
-      "fecha": "Jul 2021"
+      "fecha": "Jul 2021",
+      "en": {
+        "titulo": "Specialization in Strength Training for Team Sports",
+        "lugar": "International Institute of Exercise and Health Sciences (IICEFS), Argentina",
+        "fecha": "Jul 2021"
+      },
+      "pt": {
+        "titulo": "Especialização em Treinamento de Força nos Esportes Coletivos",
+        "lugar": "Instituto Internacional de Ciências do Exercício Físico e Saúde (IICEFS), Argentina",
+        "fecha": "Jul 2021"
+      }
     },
     {
       "titulo": "Entrenamiento de la Fuerza Infanto-Juvenil",
       "lugar": "Academia de Profesionales · Dictado por Leandro Pose",
-      "fecha": "Jun – Dic 2020"
+      "fecha": "Jun – Dic 2020",
+      "en": {
+        "titulo": "Youth Strength Training",
+        "lugar": "Academia de Profesionales · Taught by Leandro Pose",
+        "fecha": "Jun – Dec 2020"
+      },
+      "pt": {
+        "titulo": "Treinamento de Força Infantojuvenil",
+        "lugar": "Academia de Profesionales · Ministrado por Leandro Pose",
+        "fecha": "Jun – Dez 2020"
+      }
     }
   ]
 }

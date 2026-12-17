@@ -1,5 +1,6 @@
 # Panel de edición de la página de Nahin Zagia (Decap CMS)
 # Repositorio de GitHub de Nahin.
+# Idiomas: se escribe todo en español; cada dato tiene además "Inglés" y "Portugués" (opcionales).
 backend:
   name: github
   repo: NahinZagia/nahin-zagia-web
@@ -44,7 +45,7 @@ collections:
               - { name: email, label: "Email", widget: string }
               - { name: ciudad, label: "Ciudad", widget: string }
               - { name: direccion, label: "Dirección (solo sale en el CV)", widget: string, required: false }
-              - { name: instagram, label: "Instagram (sin @, opcional)", widget: string, required: false }
+              - { name: instagram, label: "Instagram (sin @)", widget: string, required: false }
           - { name: perfil, label: "Perfil profesional", widget: text }
           - name: especialidades
             label: "Especialidades (etiquetas debajo del perfil)"
@@ -58,6 +59,43 @@ collections:
             fields:
               - { name: numero, label: "Número / dato grande", widget: string }
               - { name: texto, label: "Texto debajo", widget: string }
+              - name: en
+                label: "Traducción al inglés"
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { name: texto, label: "Texto debajo", widget: string, required: false }
+              - name: pt
+                label: "Traducción al portugués"
+                widget: object
+                collapsed: true
+                required: false
+                fields:
+                  - { name: texto, label: "Texto debajo", widget: string, required: false }
+
+          - name: en
+            label: "Traducción al inglés"
+            widget: object
+            collapsed: true
+            required: false
+            hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+            fields:
+              - { name: rol, label: "Cargo", widget: string, required: false }
+              - { name: subtitulo, label: "Subtítulo", widget: string, required: false }
+              - { name: perfil, label: "Perfil profesional", widget: text, required: false }
+              - { name: especialidades, label: "Especialidades", widget: list, required: false, field: { name: especialidad, label: Especialidad, widget: string } }
+          - name: pt
+            label: "Traducción al portugués"
+            widget: object
+            collapsed: true
+            required: false
+            hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+            fields:
+              - { name: rol, label: "Cargo", widget: string, required: false }
+              - { name: subtitulo, label: "Subtítulo", widget: string, required: false }
+              - { name: perfil, label: "Perfil profesional", widget: text, required: false }
+              - { name: especialidades, label: "Especialidades", widget: list, required: false, field: { name: especialidad, label: Especialidad, widget: string } }
 
       # -------------------------------------------------------- EXPERIENCIA
       - name: experiencia
@@ -77,14 +115,36 @@ collections:
               - { name: desde, label: "Desde (año-mes)", widget: string, hint: "Formato AAAA-MM. Ej: octubre de 2025 = 2025-10", pattern: ['^[0-9]{4}-(0[1-9]|1[0-2])$', "Escribilo como AAAA-MM, por ejemplo 2025-10"] }
               - { name: actual, label: "¿Sigue trabajando ahí?", widget: boolean, default: false }
               - { name: hasta, label: "Hasta (año-mes, vacío si sigue)", widget: string, required: false, hint: "Formato AAAA-MM. Ej: 2025-09", pattern: ['^([0-9]{4}-(0[1-9]|1[0-2]))?$', "Escribilo como AAAA-MM, o dejalo vacío"] }
-              - { name: detalle, label: "Descripción (opcional)", widget: string, required: false }
-              - { name: logro, label: "Logro destacado (opcional, sale con trofeo)", widget: string, required: false }
+              - { name: detalle, label: "Descripción", widget: string, required: false }
+              - { name: logro, label: "Logro destacado (sale con trofeo)", widget: string, required: false }
               - name: tags
                 label: "Filtros"
                 widget: select
                 multiple: true
                 required: false
                 options: ["Básquetbol", "Futsal", "Fútbol", "Formativas", "Primera división", "Selección", "Personalizado"]
+              - name: en
+                label: "Traducción al inglés"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: puesto, label: "Puesto", widget: string, required: false }
+                  - { name: lugar, label: "Club / lugar", widget: string, required: false }
+                  - { name: detalle, label: "Descripción", widget: string, required: false }
+                  - { name: logro, label: "Logro destacado", widget: string, required: false }
+              - name: pt
+                label: "Traducción al portugués"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: puesto, label: "Puesto", widget: string, required: false }
+                  - { name: lugar, label: "Club / lugar", widget: string, required: false }
+                  - { name: detalle, label: "Descripción", widget: string, required: false }
+                  - { name: logro, label: "Logro destacado", widget: string, required: false }
 
       # --------------------------------------------------------- FORMACIÓN
       - name: formacion
@@ -100,6 +160,26 @@ collections:
               - { name: titulo, label: "Título", widget: string }
               - { name: lugar, label: "Institución", widget: string }
               - { name: fecha, label: "Fecha (texto libre)", widget: string, hint: "Ej: Generación 2017" }
+              - name: en
+                label: "Traducción al inglés"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: titulo, label: "Título", widget: string, required: false }
+                  - { name: lugar, label: "Institución", widget: string, required: false }
+                  - { name: fecha, label: "Fecha", widget: string, required: false }
+              - name: pt
+                label: "Traducción al portugués"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: titulo, label: "Título", widget: string, required: false }
+                  - { name: lugar, label: "Institución", widget: string, required: false }
+                  - { name: fecha, label: "Fecha", widget: string, required: false }
           - name: cursos
             label: "Cursos y congresos"
             label_singular: curso
@@ -110,6 +190,26 @@ collections:
               - { name: titulo, label: "Nombre del curso", widget: string }
               - { name: lugar, label: "Institución / docente", widget: string }
               - { name: fecha, label: "Fecha (texto libre)", widget: string, hint: "Ej: Jun – Nov 2024" }
+              - name: en
+                label: "Traducción al inglés"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: titulo, label: "Nombre del curso", widget: string, required: false }
+                  - { name: lugar, label: "Institución / docente", widget: string, required: false }
+                  - { name: fecha, label: "Fecha", widget: string, required: false }
+              - name: pt
+                label: "Traducción al portugués"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: titulo, label: "Nombre del curso", widget: string, required: false }
+                  - { name: lugar, label: "Institución / docente", widget: string, required: false }
+                  - { name: fecha, label: "Fecha", widget: string, required: false }
 
       # ------------------------------------------- IDIOMAS Y REFERENCIAS
       - name: extra
@@ -125,6 +225,24 @@ collections:
               - { name: idioma, label: "Idioma", widget: string }
               - { name: nivel, label: "Nivel", widget: string }
               - { name: porcentaje, label: "Barra (0 a 100)", widget: number, value_type: int, min: 0, max: 100 }
+              - name: en
+                label: "Traducción al inglés"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: idioma, label: "Idioma", widget: string, required: false }
+                  - { name: nivel, label: "Nivel", widget: string, required: false }
+              - name: pt
+                label: "Traducción al portugués"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: idioma, label: "Idioma", widget: string, required: false }
+                  - { name: nivel, label: "Nivel", widget: string, required: false }
           - name: referencias
             label: Referencias
             label_singular: referencia
@@ -133,5 +251,23 @@ collections:
             fields:
               - { name: nombre, label: "Nombre", widget: string }
               - { name: rol, label: "Rol", widget: string }
-              - { name: lugar, label: "Club (opcional)", widget: string, required: false }
+              - { name: lugar, label: "Club", widget: string, required: false }
               - { name: telefono, label: "Teléfono", widget: string, required: false }
+              - name: en
+                label: "Traducción al inglés"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: rol, label: "Rol", widget: string, required: false }
+                  - { name: lugar, label: "Club", widget: string, required: false }
+              - name: pt
+                label: "Traducción al portugués"
+                widget: object
+                collapsed: true
+                required: false
+                hint: "Si dejás algo vacío, en ese idioma se muestra el texto en español."
+                fields:
+                  - { name: rol, label: "Rol", widget: string, required: false }
+                  - { name: lugar, label: "Club", widget: string, required: false }

@@ -66,7 +66,12 @@
   .theme .sun{display:none}
   :root[data-theme="dark"] .theme .sun{display:block}
   :root[data-theme="dark"] .theme .moon{display:none}
-  @media (max-width:760px){.links a:not(.btn){display:none}}
+  .langsw{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px;background:rgba(255,255,255,.06)}
+  .langsw button{font:600 12.5px/1 var(--body);letter-spacing:.4px;color:#c9d5ee;background:none;border:0;border-radius:999px;padding:8px 9px;cursor:pointer;transition:background .2s,color .2s}
+  .langsw button:hover{color:#fff}
+  .langsw button.on{background:var(--blue);color:#fff}
+  @media (max-width:760px){.links a:not(.btn){display:none}.links{gap:10px}}
+  @media (max-width:430px){.links .btn span{display:none}.links .btn{padding:9px 11px}.langsw button{padding:8px 7px}}
 
   /* HERO */
   .hero{position:relative;background:radial-gradient(1000px 520px at 85% -10%,#1d3f86 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,#0a1835 100%);color:#fff;padding:130px 0 0;overflow:hidden}
@@ -194,15 +199,16 @@
   <div class="wrap">
     <a href="#inicio" class="logo">N<span>Z</span></a>
     <div class="links">
-      <a href="#perfil">Perfil</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#formacion">Formación</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#perfil" data-i18n="navPerfil">Perfil</a>
+      <a href="#experiencia" data-i18n="navExp">Experiencia</a>
+      <a href="#formacion" data-i18n="navForm">Formación</a>
+      <a href="#contacto" data-i18n="navCont">Contacto</a>
+      <div class="langsw" id="langsw" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button></div>
       <button class="theme" id="themeBtn" type="button" aria-label="Cambiar a tema claro u oscuro" title="Tema claro / oscuro">
         <svg class="moon" viewBox="0 0 24 24"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1.5 3h-3zm0 20-1.5-3h3zM2 12l3-1.5v3zm20 0-3 1.5v-3zM4.9 4.9l3.2 1-2.2 2.2zm14.2 14.2-3.2-1 2.2-2.2zM4.9 19.1l1-3.2 2.2 2.2zM19.1 4.9l-1 3.2-2.2-2.2z"/></svg>
       </button>
-      <a class="btn btn-blue" id="navCv" download><svg viewBox="0 0 24 24"><path d="M12 16 6 10h4V3h4v7h4zM4 18h16v3H4z"/></svg>CV en PDF</a>
+      <a class="btn btn-blue" id="navCv" download><svg viewBox="0 0 24 24"><path d="M12 16 6 10h4V3h4v7h4zM4 18h16v3H4z"/></svg><span data-i18n="cvPdf">CV en PDF</span></a>
     </div>
   </div>
 </nav>
@@ -217,7 +223,7 @@
       <div class="ctas">
         <a class="btn btn-wa" id="wa1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp</a>
         <a class="btn btn-ghost" id="mail1"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>Email</a>
-        <a class="btn btn-ghost" id="cv1" download><svg viewBox="0 0 24 24"><path d="M12 16 6 10h4V3h4v7h4zM4 18h16v3H4z"/></svg>Descargar CV</a>
+        <a class="btn btn-ghost" id="cv1" download><svg viewBox="0 0 24 24"><path d="M12 16 6 10h4V3h4v7h4zM4 18h16v3H4z"/></svg><span data-i18n="descCv">Descargar CV</span></a>
       </div>
     </div>
   </div>
@@ -226,7 +232,7 @@
 
 <section class="perfil" id="perfil">
   <div class="wrap rv">
-    <h2 class="sec">Perfil profesional</h2>
+    <h2 class="sec" data-i18n="perfilH">Perfil profesional</h2>
     <p id="perfilTxt"></p>
     <div class="specs" id="specs"></div>
   </div>
@@ -234,7 +240,7 @@
 
 <section class="exp" id="experiencia">
   <div class="wrap">
-    <h2 class="sec rv">Experiencia</h2>
+    <h2 class="sec rv" data-i18n="expH">Experiencia</h2>
     <div class="filters rv" id="filters"></div>
     <div class="tl" id="timeline"></div>
   </div>
@@ -242,9 +248,9 @@
 
 <section id="formacion">
   <div class="wrap">
-    <h2 class="sec rv">Formación</h2>
+    <h2 class="sec rv" data-i18n="formH">Formación</h2>
     <div class="grid2" id="edu"></div>
-    <h3 class="mini rv">Cursos y congresos</h3>
+    <h3 class="mini rv" data-i18n="cursosH">Cursos y congresos</h3>
     <div class="cursos" id="cursos"></div>
   </div>
 </section>
@@ -252,11 +258,11 @@
 <section class="extra">
   <div class="wrap cols">
     <div class="rv">
-      <h2 class="sec">Idiomas</h2>
+      <h2 class="sec" data-i18n="idiomasH">Idiomas</h2>
       <div id="idiomas"></div>
     </div>
     <div class="rv">
-      <h2 class="sec">Referencias</h2>
+      <h2 class="sec" data-i18n="refsH">Referencias</h2>
       <div class="refs" id="refs"></div>
     </div>
   </div>
@@ -264,11 +270,11 @@
 
 <section class="contact" id="contacto">
   <div class="wrap rv">
-    <h2 class="sec">Hablemos</h2>
-    <p class="lead">¿Buscás preparador físico para tu club, plantel o para entrenamiento personalizado? Escribime.</p>
+    <h2 class="sec" data-i18n="hablemos">Hablemos</h2>
+    <p class="lead" data-i18n="lead">¿Buscás preparador físico para tu club, plantel o para entrenamiento personalizado? Escribime.</p>
     <div class="ctas">
-      <a class="btn btn-wa" id="wa2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Escribir por WhatsApp</a>
-      <a class="btn btn-ghost" id="mail2"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>Enviar email</a>
+      <a class="btn btn-wa" id="wa2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-i18n="waBtn">Escribir por WhatsApp</span></a>
+      <a class="btn btn-ghost" id="mail2"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span data-i18n="mailBtn">Enviar email</span></a>
     </div>
     <div class="cinfo" id="cinfo"></div>
   </div>
@@ -276,101 +282,168 @@
 <footer id="foot"></footer>
 
 <script>
-/* El contenido se edita desde el panel /admin (o a mano en la carpeta /datos). */
+/* El contenido se edita desde el panel /admin (o a mano en la carpeta /datos).
+   Idiomas: el texto en español es el principal; las traducciones van en "en" y "pt"
+   dentro de cada dato. Si falta una traducción, se muestra el texto en español. */
+const UI = {
+  es: { navPerfil:"Perfil", navExp:"Experiencia", navForm:"Formación", navCont:"Contacto", cvPdf:"CV en PDF", descCv:"Descargar CV",
+        perfilH:"Perfil profesional", expH:"Experiencia", formH:"Formación", cursosH:"Cursos y congresos", idiomasH:"Idiomas", refsH:"Referencias",
+        hablemos:"Hablemos", lead:"¿Buscás preparador físico para tu club, plantel o para entrenamiento personalizado? Escribime.",
+        waBtn:"Escribir por WhatsApp", mailBtn:"Enviar email", actual:"Actual", actualidad:"Actualidad", todo:"Todo",
+        anio:["año","años"], mes:["mes","meses"], y:"y", meses:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+        waMsg:"Hola Nahin, vi tu página y quería contactarte.", tema:"Cambiar a tema claro u oscuro",
+        tags:{} },
+  en: { navPerfil:"Profile", navExp:"Experience", navForm:"Education", navCont:"Contact", cvPdf:"CV in PDF", descCv:"Download CV",
+        perfilH:"Professional profile", expH:"Experience", formH:"Education", cursosH:"Courses and congresses", idiomasH:"Languages", refsH:"References",
+        hablemos:"Let's talk", lead:"Looking for a strength & conditioning coach for your club, team or personal training? Get in touch.",
+        waBtn:"Message on WhatsApp", mailBtn:"Send an email", actual:"Current", actualidad:"Present", todo:"All",
+        anio:["year","years"], mes:["month","months"], y:"and", meses:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        waMsg:"Hi Nahin, I saw your website and wanted to get in touch.", tema:"Switch between light and dark theme",
+        tags:{"Básquetbol":"Basketball","Fútbol":"Football","Formativas":"Youth","Primera división":"First division","Selección":"National team","Personalizado":"Personal training"} },
+  pt: { navPerfil:"Perfil", navExp:"Experiência", navForm:"Formação", navCont:"Contato", cvPdf:"CV em PDF", descCv:"Baixar CV",
+        perfilH:"Perfil profissional", expH:"Experiência", formH:"Formação", cursosH:"Cursos e congressos", idiomasH:"Idiomas", refsH:"Referências",
+        hablemos:"Vamos conversar", lead:"Procura um preparador físico para o seu clube, equipe ou treino personalizado? Fale comigo.",
+        waBtn:"Falar pelo WhatsApp", mailBtn:"Enviar e-mail", actual:"Atual", actualidad:"Atualmente", todo:"Todos",
+        anio:["ano","anos"], mes:["mês","meses"], y:"e", meses:["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+        waMsg:"Olá Nahin, vi o seu site e queria entrar em contato.", tema:"Alternar entre tema claro e escuro",
+        tags:{"Básquetbol":"Basquete","Fútbol":"Futebol","Formativas":"Categorias de base","Primera división":"Primeira divisão","Selección":"Seleção","Personalizado":"Treino personalizado"} }
+};
+const elegirIdioma = () => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (UI[q]) return q;
+  const s = localStorage.getItem("idioma"); if (UI[s]) return s;
+  const n = (navigator.language || "es").slice(0, 2);
+  return UI[n] ? n : "es";
+};
+
 (async () => {
   const get = f => fetch(`/datos/${f}.json`, {cache: "no-cache"}).then(r => r.json());
   const [G, X, F, E] = await Promise.all(["general", "experiencia", "formacion", "extra"].map(get));
-  const D = { ...G, experiencia: X.experiencia || [], educacion: F.educacion || [], cursos: F.cursos || [],
-              idiomas: E.idiomas || [], referencias: E.referencias || [], destacados: G.destacados || [] };
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const MES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   const ymOf = v => String(v || "").slice(0, 7);
-  const fmt = ym => { const [y,m] = ymOf(ym).split("-"); return `${MES[+m-1]} ${y}`; };
   const meses = (a,b) => { const [y1,m1]=ymOf(a).split("-").map(Number); let y2,m2;
     if (b) [y2,m2]=ymOf(b).split("-").map(Number); else { const n=new Date(); y2=n.getFullYear(); m2=n.getMonth()+1; }
     return (y2-y1)*12 + (m2-m1) + 1; };
-  const dur = n => { const y=Math.floor(n/12), m=n%12, p=[];
-    if (y) p.push(y+(y>1?" años":" año")); if (m) p.push(m+(m>1?" meses":" mes")); return p.join(" y "); };
-
-  // Cabecera
-  document.title = `${D.nombre} · ${D.rol}`;
-  $("foto").src = D.foto; $("foto").alt = D.nombre;
-  $("nombre").textContent = D.nombre; $("rol").textContent = D.rol; $("subtitulo").textContent = D.subtitulo;
-  $("stats").innerHTML = D.destacados.map(s => `<div class="stat rv"><b>${esc(s.numero)}</b><span>${esc(s.texto)}</span></div>`).join("");
-  $("perfilTxt").textContent = D.perfil;
-  $("specs").innerHTML = (D.especialidades || []).map(s => `<span>${esc(s)}</span>`).join("");
-
-  // Links de contacto
-  const wa = `https://wa.me/${D.contacto.whatsapp}?text=${encodeURIComponent("Hola Nahin, vi tu página y quería contactarte.")}`;
-  ["wa1","wa2"].forEach(i => $(i).href = wa);
-  ["mail1","mail2"].forEach(i => $(i).href = `mailto:${D.contacto.email}`);
-  ["cv1","navCv"].forEach(i => { $(i).href = "/cv/"; $(i).target = "_blank"; $(i).removeAttribute("download"); });
   const ic = {
     tel:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
     mail:'<svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>',
     pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
     ig:'<svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6-1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>'
   };
-  $("cinfo").innerHTML =
-    `<span>${ic.tel}${esc(D.contacto.telefono)}</span><span>${ic.mail}${esc(D.contacto.email)}</span><span>${ic.pin}${esc(D.contacto.ciudad)}</span>` +
-    (D.contacto.instagram ? `<a href="https://instagram.com/${esc(D.contacto.instagram)}" target="_blank" rel="noopener"><span>${ic.ig}@${esc(D.contacto.instagram)}</span></a>` : "");
-  $("foot").textContent = `© ${new Date().getFullYear()} ${D.nombre} · ${D.rol}`;
-
-  // Experiencia
-  // Orden cronológico: de lo más viejo a lo más nuevo
-  const jobs = [...D.experiencia].sort((a,b) => String(a.desde).localeCompare(String(b.desde)));
   const trophy = '<svg viewBox="0 0 24 24"><path d="M19 4h-2V2H7v2H5a2 2 0 0 0-2 2v1a5 5 0 0 0 4.4 5A5 5 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1a5 5 0 0 0 3.6-2.9A5 5 0 0 0 21 7V6a2 2 0 0 0-2-2zM5 7V6h2v4a3 3 0 0 1-2-3zm14 0a3 3 0 0 1-2 3V6h2z"/></svg>';
-  $("timeline").innerHTML = jobs.map(j => `
-    <article class="job rv ${j.actual ? "now" : ""}" data-tags="${esc((j.tags||[]).join("|"))}">
-      <div class="head">
-        <div>
-          <h3>${esc(j.puesto)}${j.actual ? '<span class="badge-now"><span class="dot"></span>Actual</span>' : ""}</h3>
-          <div class="where">${esc(j.lugar)}</div>
-        </div>
-        <div class="when">${fmt(j.desde)} – ${j.actual || !j.hasta ? "Actualidad" : fmt(j.hasta)}<span class="dur">· ${dur(meses(j.desde, j.actual ? "" : j.hasta))}</span></div>
-      </div>
-      ${j.detalle ? `<p class="det">${esc(j.detalle)}</p>` : ""}
-      ${j.logro ? `<div class="logro">${trophy}${esc(j.logro)}</div>` : ""}
-      <div class="tags">${(j.tags||[]).map(t => `<span>${esc(t)}</span>`).join("")}</div>
-    </article>`).join("");
+  const cap = '<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/></svg>';
+  const jobs = [...(X.experiencia || [])].sort((a,b) => String(a.desde).localeCompare(String(b.desde)));
+  let primera = true, filtro = "Todo";
 
-  const allTags = [...new Set(jobs.flatMap(j => j.tags || []))];
-  const count = t => t === "Todo" ? jobs.length : jobs.filter(j => (j.tags||[]).includes(t)).length;
-  $("filters").innerHTML = ["Todo", ...allTags].map((t,i) =>
-    `<button class="chip ${i ? "" : "on"}" data-t="${esc(t)}">${esc(t)}<small>${count(t)}</small></button>`).join("");
+  const render = L => {
+    const T = UI[L];
+    // Texto traducido de un dato, o el español si no hay traducción
+    const t = (o, k) => (o && o[L] && o[L][k]) || (o && o[k]) || "";
+    const tag = x => T.tags[x] || x;
+    const fmt = ym => { const [y,m] = ymOf(ym).split("-"); return `${T.meses[+m-1]} ${y}`; };
+    const dur = n => { const y=Math.floor(n/12), m=n%12, p=[];
+      if (y) p.push(y+" "+T.anio[y>1?1:0]); if (m) p.push(m+" "+T.mes[m>1?1:0]); return p.join(` ${T.y} `); };
+
+    document.documentElement.lang = L;
+    document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = T[el.dataset.i18n]);
+    document.querySelectorAll("#langsw button").forEach(b => b.classList.toggle("on", b.dataset.l === L));
+    $("themeBtn").setAttribute("aria-label", T.tema); $("themeBtn").title = T.tema;
+
+    // Cabecera
+    const rol = t(G, "rol");
+    document.title = `${G.nombre} · ${rol}`;
+    $("foto").src = G.foto; $("foto").alt = G.nombre;
+    $("nombre").textContent = G.nombre; $("rol").textContent = rol; $("subtitulo").textContent = t(G, "subtitulo");
+    $("stats").innerHTML = (G.destacados || []).map(s => `<div class="stat rv"><b>${esc(s.numero)}</b><span>${esc(t(s, "texto"))}</span></div>`).join("");
+    $("perfilTxt").textContent = t(G, "perfil");
+    const specs = (G[L] && G[L].especialidades && G[L].especialidades.length) ? G[L].especialidades : (G.especialidades || []);
+    $("specs").innerHTML = specs.map(s => `<span>${esc(s)}</span>`).join("");
+
+    // Links de contacto
+    const C = G.contacto || {};
+    const wa = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(T.waMsg)}`;
+    ["wa1","wa2"].forEach(i => $(i).href = wa);
+    ["mail1","mail2"].forEach(i => $(i).href = `mailto:${C.email}`);
+    ["cv1","navCv"].forEach(i => { $(i).href = `/cv/?lang=${L}`; $(i).target = "_blank"; $(i).removeAttribute("download"); });
+    $("cinfo").innerHTML =
+      `<span>${ic.tel}${esc(C.telefono)}</span><span>${ic.mail}${esc(C.email)}</span><span>${ic.pin}${esc(C.ciudad)}</span>` +
+      (C.instagram ? `<a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener"><span>${ic.ig}@${esc(C.instagram)}</span></a>` : "");
+    $("foot").textContent = `© ${new Date().getFullYear()} ${G.nombre} · ${rol}`;
+
+    // Experiencia (de lo más viejo a lo más nuevo)
+    $("timeline").innerHTML = jobs.map(j => `
+      <article class="job rv ${j.actual ? "now" : ""}" data-tags="${esc((j.tags||[]).join("|"))}">
+        <div class="head">
+          <div>
+            <h3>${esc(t(j, "puesto"))}${j.actual ? `<span class="badge-now"><span class="dot"></span>${T.actual}</span>` : ""}</h3>
+            <div class="where">${esc(t(j, "lugar"))}</div>
+          </div>
+          <div class="when">${fmt(j.desde)} – ${j.actual || !j.hasta ? T.actualidad : fmt(j.hasta)}<span class="dur">· ${dur(meses(j.desde, j.actual ? "" : j.hasta))}</span></div>
+        </div>
+        ${j.detalle ? `<p class="det">${esc(t(j, "detalle"))}</p>` : ""}
+        ${j.logro ? `<div class="logro">${trophy}${esc(t(j, "logro"))}</div>` : ""}
+        <div class="tags">${(j.tags||[]).map(x => `<span>${esc(tag(x))}</span>`).join("")}</div>
+      </article>`).join("");
+    const allTags = [...new Set(jobs.flatMap(j => j.tags || []))];
+    const count = x => x === "Todo" ? jobs.length : jobs.filter(j => (j.tags||[]).includes(x)).length;
+    $("filters").innerHTML = ["Todo", ...allTags].map(x =>
+      `<button class="chip ${x === filtro ? "on" : ""}" data-t="${esc(x)}">${esc(x === "Todo" ? T.todo : tag(x))}<small>${count(x)}</small></button>`).join("");
+    aplicarFiltro();
+
+    // Formación
+    $("edu").innerHTML = (F.educacion || []).map(e => `
+      <div class="edu rv"><div class="ic">${cap}</div><div>
+        <h3>${esc(t(e, "titulo"))}</h3><p>${esc(t(e, "lugar"))}</p><span class="f">${esc(t(e, "fecha"))}</span></div></div>`).join("");
+    $("cursos").innerHTML = (F.cursos || []).map(c => `
+      <div class="curso rv"><b>${esc(t(c, "titulo"))}</b><p>${esc(t(c, "lugar"))}</p><span class="f">${esc(t(c, "fecha"))}</span></div>`).join("");
+
+    // Idiomas y referencias
+    $("idiomas").innerHTML = (E.idiomas || []).map(l => `
+      <div class="lang"><div class="row">${esc(t(l, "idioma"))}<span>${esc(t(l, "nivel"))}</span></div>
+      <div class="bar"><i data-w="${+l.porcentaje || 0}"></i></div></div>`).join("");
+    const ini = n => n.split(" ").map(p => p[0]).slice(0,2).join("");
+    $("refs").innerHTML = (E.referencias || []).map(r => `
+      <div class="ref"><div class="av">${esc(ini(r.nombre))}</div><div>
+        <b>${esc(r.nombre)}</b><span>${esc(t(r, "rol"))}${r.lugar ? "<br>" + esc(t(r, "lugar")) : ""}</span>${r.telefono ? `<a class="tel" href="tel:${esc(String(r.telefono).replace(/[^0-9+]/g, ""))}">${esc(r.telefono)}</a>` : ""}</div></div>`).join("");
+
+    // Animaciones al aparecer (al cambiar de idioma, todo se muestra directo)
+    document.querySelectorAll(".rv:not(.in)").forEach(el => {
+      if (primera) io.observe(el);
+      else { el.classList.add("in"); el.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%"); }
+    });
+    primera = false;
+  };
+
+  const aplicarFiltro = () => document.querySelectorAll(".job").forEach(el => {
+    const show = filtro === "Todo" || el.dataset.tags.split("|").includes(filtro);
+    el.classList.toggle("hide", !show);
+    if (show && !primera) el.classList.add("in");
+  });
   $("filters").addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
+    filtro = b.dataset.t;
     document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b));
-    const t = b.dataset.t;
     document.querySelectorAll(".job").forEach(el => {
-      const show = t === "Todo" || el.dataset.tags.split("|").includes(t);
+      const show = filtro === "Todo" || el.dataset.tags.split("|").includes(filtro);
       el.classList.toggle("hide", !show);
       if (show) el.classList.add("in");
     });
   });
 
-  // Formación
-  const cap = '<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/></svg>';
-  $("edu").innerHTML = D.educacion.map(e => `
-    <div class="edu rv"><div class="ic">${cap}</div><div>
-      <h3>${esc(e.titulo)}</h3><p>${esc(e.lugar)}</p><span class="f">${esc(e.fecha)}</span></div></div>`).join("");
-  $("cursos").innerHTML = D.cursos.map(c => `
-    <div class="curso rv"><b>${esc(c.titulo)}</b><p>${esc(c.lugar)}</p><span class="f">${esc(c.fecha)}</span></div>`).join("");
-
-  // Idiomas y referencias
-  $("idiomas").innerHTML = D.idiomas.map(l => `
-    <div class="lang"><div class="row">${esc(l.idioma)}<span>${esc(l.nivel)}</span></div>
-    <div class="bar"><i data-w="${+l.porcentaje || 0}"></i></div></div>`).join("");
-  const ini = n => n.split(" ").map(p => p[0]).slice(0,2).join("");
-  $("refs").innerHTML = D.referencias.map(r => `
-    <div class="ref"><div class="av">${esc(ini(r.nombre))}</div><div>
-      <b>${esc(r.nombre)}</b><span>${esc(r.rol)}${r.lugar ? "<br>" + esc(r.lugar) : ""}</span>${r.telefono ? `<a class="tel" href="tel:${esc(String(r.telefono).replace(/[^0-9+]/g, ""))}">${esc(r.telefono)}</a>` : ""}</div></div>`).join("");
+  // Selector de idioma
+  $("langsw").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const L = b.dataset.l;
+    localStorage.setItem("idioma", L);
+    const u = new URL(location.href); u.searchParams.set("lang", L); history.replaceState(null, "", u);
+    render(L);
+  });
 
   // Botón de tema claro / oscuro
   $("themeBtn").addEventListener("click", () => {
-    const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = t; localStorage.setItem("tema", t);
+    const th = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = th; localStorage.setItem("tema", th);
   });
 
   // Nav sólida al bajar + animaciones al aparecer
@@ -382,7 +455,8 @@
     e.target.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%");
     io.unobserve(e.target);
   }), {threshold:.12});
-  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+  render(elegirIdioma());
 })();
 </script>
 </body>

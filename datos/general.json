@@ -23,19 +23,69 @@
   "destacados": [
     {
       "numero": "6+",
-      "texto": "años de experiencia"
+      "texto": "años de experiencia",
+      "en": {
+        "texto": "years of experience"
+      },
+      "pt": {
+        "texto": "anos de experiência"
+      }
     },
     {
       "numero": "7",
-      "texto": "clubes e instituciones"
+      "texto": "clubes e instituciones",
+      "en": {
+        "texto": "clubs and institutions"
+      },
+      "pt": {
+        "texto": "clubes e instituições"
+      }
     },
     {
       "numero": "U12 → 1ª",
-      "texto": "de formativas a primera"
+      "texto": "de formativas a primera",
+      "en": {
+        "texto": "from youth to first team"
+      },
+      "pt": {
+        "texto": "da base à equipe principal"
+      }
     },
     {
       "numero": "2026",
-      "texto": "Copa Libertadores de Futsal"
+      "texto": "Copa Libertadores de Futsal",
+      "en": {
+        "texto": "Copa Libertadores de Futsal"
+      },
+      "pt": {
+        "texto": "Copa Libertadores de Futsal"
+      }
     }
-  ]
+  ],
+  "en": {
+    "rol": "Strength & Conditioning Coach",
+    "subtitulo": "B.Sc. in Physical Education · Master's in High Performance Basketball",
+    "perfil": "Physical Education graduate and strength & conditioning coach with extensive experience in professional basketball and elite futsal. Specialized in athlete development, performance optimization, injury prevention, return to play and long-term physical planning, both in youth categories and first teams. Currently working at Club Nacional de Football (U20 and Futsal First Team), taking part in the 2026 Copa Libertadores de Futsal.",
+    "especialidades": [
+      "Athlete development",
+      "Performance optimization",
+      "Injury prevention",
+      "Rehabilitation / Return to play",
+      "Long-term planning",
+      "Strength training"
+    ]
+  },
+  "pt": {
+    "rol": "Preparador Físico",
+    "subtitulo": "Licenciado em Educação Física · Mestrado em Alto Rendimento no Basquete",
+    "perfil": "Licenciado em Educação Física e preparador físico com ampla experiência no basquete profissional e no futsal de elite. Especializado em desenvolvimento do atleta, otimização do rendimento, prevenção de lesões, readaptação e planejamento físico de longo prazo, tanto nas categorias de base quanto nas equipes principais. Atualmente trabalha no Club Nacional de Football (Sub-20 e Equipe Principal de Futsal), com participação na Copa Libertadores de Futsal 2026.",
+    "especialidades": [
+      "Desenvolvimento do atleta",
+      "Otimização do rendimento",
+      "Prevenção de lesões",
+      "Readaptação / Return to play",
+      "Planejamento de longo prazo",
+      "Treinamento de força"
+    ]
+  }
 }

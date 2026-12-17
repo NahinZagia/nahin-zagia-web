@@ -12,7 +12,17 @@
         "Futsal",
         "Primera división",
         "Formativas"
-      ]
+      ],
+      "en": {
+        "puesto": "S&C Coach – U20 and Futsal First Team",
+        "detalle": "Strength and conditioning for the U20 and the futsal first team.",
+        "logro": "Copa Libertadores de Futsal 2026"
+      },
+      "pt": {
+        "puesto": "Preparador Físico – Sub-20 e Equipe Principal de Futsal",
+        "detalle": "Preparação física do Sub-20 e da equipe principal de futsal.",
+        "logro": "Copa Libertadores de Futsal 2026"
+      }
     },
     {
       "puesto": "Preparador Físico – Plantel Principal",
@@ -25,7 +35,13 @@
       "tags": [
         "Básquetbol",
         "Primera división"
-      ]
+      ],
+      "en": {
+        "puesto": "S&C Coach – First Team"
+      },
+      "pt": {
+        "puesto": "Preparador Físico – Equipe Principal"
+      }
     },
     {
       "puesto": "Entrenador Personal",
@@ -37,7 +53,17 @@
       "logro": "",
       "tags": [
         "Personalizado"
-      ]
+      ],
+      "en": {
+        "puesto": "Personal Trainer",
+        "lugar": "Joaquín Piquerez · Palmeiras player",
+        "detalle": "Individualized training for a professional football player."
+      },
+      "pt": {
+        "puesto": "Personal Trainer",
+        "lugar": "Joaquín Piquerez · Jogador do Palmeiras",
+        "detalle": "Treinamento individualizado de um jogador de futebol profissional."
+      }
     },
     {
       "puesto": "Preparador Físico – Formativas",
@@ -50,7 +76,15 @@
       "tags": [
         "Básquetbol",
         "Formativas"
-      ]
+      ],
+      "en": {
+        "puesto": "S&C Coach – Youth Categories",
+        "detalle": "Strength and conditioning for the U12, U14, U16, U18 and U20 categories."
+      },
+      "pt": {
+        "puesto": "Preparador Físico – Categorias de Base",
+        "detalle": "Preparação física das categorias Sub-12, Sub-14, Sub-16, Sub-18 e Sub-20."
+      }
     },
     {
       "puesto": "Preparador Físico – Plantel Principal",
@@ -63,7 +97,13 @@
       "tags": [
         "Básquetbol",
         "Primera división"
-      ]
+      ],
+      "en": {
+        "puesto": "S&C Coach – First Team"
+      },
+      "pt": {
+        "puesto": "Preparador Físico – Equipe Principal"
+      }
     },
     {
       "puesto": "Preparador Físico – Plantel Principal",
@@ -76,7 +116,13 @@
       "tags": [
         "Básquetbol",
         "Primera división"
-      ]
+      ],
+      "en": {
+        "puesto": "S&C Coach – First Team"
+      },
+      "pt": {
+        "puesto": "Preparador Físico – Equipe Principal"
+      }
     },
     {
       "puesto": "Preparador Físico – Performance",
@@ -88,7 +134,15 @@
       "logro": "",
       "tags": [
         "Personalizado"
-      ]
+      ],
+      "en": {
+        "puesto": "S&C Coach – Performance",
+        "detalle": "Strength and conditioning for high-performance athletes."
+      },
+      "pt": {
+        "puesto": "Preparador Físico – Performance",
+        "detalle": "Preparação física de atletas de alto rendimento."
+      }
     },
     {
       "puesto": "Preparador Físico – Selecciones U18",
@@ -101,7 +155,17 @@
       "tags": [
         "Básquetbol",
         "Formativas"
-      ]
+      ],
+      "en": {
+        "puesto": "S&C Coach – U18 National Teams",
+        "lugar": "Uruguayan Basketball Federation",
+        "detalle": "Men's and women's U18 national teams."
+      },
+      "pt": {
+        "puesto": "Preparador Físico – Seleções Sub-18",
+        "lugar": "Federação Uruguaia de Basquete",
+        "detalle": "Seleções Sub-18 masculina e feminina."
+      }
     },
     {
       "puesto": "Preparador Físico de Básquetbol",
@@ -115,7 +179,15 @@
         "Básquetbol",
         "Formativas",
         "Primera división"
-      ]
+      ],
+      "en": {
+        "puesto": "Basketball S&C Coach",
+        "detalle": "Youth categories, U21 and First Division (DTA 2021 – Metro 2022)."
+      },
+      "pt": {
+        "puesto": "Preparador Físico de Basquete",
+        "detalle": "Categorias de base, Sub-21 e Primeira Divisão (DTA 2021 – Metro 2022)."
+      }
     },
     {
       "puesto": "Profesor de Sala de Musculación",
@@ -127,7 +199,13 @@
       "logro": "",
       "tags": [
         "Personalizado"
-      ]
+      ],
+      "en": {
+        "puesto": "Weight Room Instructor"
+      },
+      "pt": {
+        "puesto": "Professor de Musculação"
+      }
     }
   ]
 }

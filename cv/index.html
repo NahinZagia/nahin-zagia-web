@@ -26,6 +26,10 @@
   .tools button, .tools a { font: 600 15px/1 var(--body); border: 0; cursor: pointer; padding: 13px 20px; border-radius: 999px;
           background: var(--blue); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.3); text-decoration: none; }
   .tools a { background: #fff; color: var(--navy); }
+  .tools .langsw { display: flex; background: #fff; border-radius: 999px; padding: 3px; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  .tools .langsw button { box-shadow: none; background: none; color: var(--navy); padding: 10px 12px; }
+  .tools .langsw button.on { background: var(--navy); color: #fff; }
+  @media (max-width: 640px) { .tools { left: 10px; right: 10px; flex-wrap: wrap; justify-content: center; } }
   .tip { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); background: #fff; color: var(--ink); font: 500 13.5px var(--body);
          padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 
@@ -84,15 +88,15 @@
 </style>
 </head>
 <body>
-<div class="tip" id="tip">Para guardarlo: tocá <b>Descargar PDF</b> y elegí <b>“Guardar como PDF”</b>.</div>
-<div class="tools"><a href="/">← Volver a la página</a><button onclick="print()">Descargar PDF</button></div>
+<div class="tip" id="tip"></div>
+<div class="tools"><span class="langsw" id="langsw"><button data-l="es">ES</button><button data-l="en">EN</button><button data-l="pt">PT</button></span><a href="/" id="volver"></a><button onclick="print()" id="bajar"></button></div>
 
 <div class="page">
   <aside class="side"><div class="fit" id="sideFit">
     <div class="photo"><img id="foto" alt=""></div>
-    <h2>Contacto</h2><ul class="contact" id="contacto"></ul>
-    <h2>Educación</h2><div id="edu"></div>
-    <h2>Cursos y formación</h2><ul class="courses" id="cursos"></ul>
+    <h2 data-i18n="contacto">Contacto</h2><ul class="contact" id="contacto"></ul>
+    <h2 data-i18n="educacion">Educación</h2><div id="edu"></div>
+    <h2 data-i18n="cursos">Cursos y formación</h2><ul class="courses" id="cursos"></ul>
   </div></aside>
 
   <main class="main"><div class="fit" id="mainFit">
@@ -102,16 +106,16 @@
     <div class="rule"></div>
     <div class="sec-h">
       <span class="badge"><svg viewBox="0 0 24 24"><path d="M10 3h4a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v4h-9v-1h-2v1H2V8a2 2 0 0 1 2-2h4V5a2 2 0 0 1 2-2zm0 3h4V5h-4zM2 13h9v1h2v-1h9v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg></span>
-      <h3>Experiencia laboral</h3>
+      <h3 data-i18n="experiencia">Experiencia laboral</h3>
     </div>
     <div class="timeline" id="timeline"></div>
     <div class="bottom">
       <div class="lang">
-        <div class="sec-h"><span class="badge"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg></span><h3>Idiomas</h3></div>
+        <div class="sec-h"><span class="badge"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg></span><h3 data-i18n="idiomas">Idiomas</h3></div>
         <div id="idiomas"></div>
       </div>
       <div class="refs">
-        <div class="sec-h"><span class="badge"><svg viewBox="0 0 24 24"><path d="M16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm-8 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0 2c-3 0-7 1.5-7 4.5V20h14v-2.5C15 14.5 11 13 8 13zm8 0c-.4 0-.8 0-1.3.1 1.4 1 2.3 2.4 2.3 4.4V20h6v-2.5c0-3-4-4.5-7-4.5z"/></svg></span><h3>Referencias</h3></div>
+        <div class="sec-h"><span class="badge"><svg viewBox="0 0 24 24"><path d="M16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm-8 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0 2c-3 0-7 1.5-7 4.5V20h14v-2.5C15 14.5 11 13 8 13zm8 0c-.4 0-.8 0-1.3.1 1.4 1 2.3 2.4 2.3 4.4V20h6v-2.5c0-3-4-4.5-7-4.5z"/></svg></span><h3 data-i18n="referencias">Referencias</h3></div>
         <ul id="refs"></ul>
       </div>
     </div>
@@ -119,18 +123,47 @@
 </div>
 
 <script>
+const UI = {
+  es: { contacto:"Contacto", educacion:"Educación", cursos:"Cursos y formación", experiencia:"Experiencia laboral", idiomas:"Idiomas", referencias:"Referencias",
+        actualidad:"Actualidad", nativo:"nativo", meses:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+        tip:"Para guardarlo: tocá <b>Descargar PDF</b> y elegí <b>“Guardar como PDF”</b>.", volver:"← Volver a la página", bajar:"Descargar PDF" },
+  en: { contacto:"Contact", educacion:"Education", cursos:"Courses and training", experiencia:"Work experience", idiomas:"Languages", referencias:"References",
+        actualidad:"Present", meses:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        tip:"To save it: tap <b>Download PDF</b> and choose <b>“Save as PDF”</b>.", volver:"← Back to the website", bajar:"Download PDF" },
+  pt: { contacto:"Contato", educacion:"Formação", cursos:"Cursos e capacitação", experiencia:"Experiência profissional", idiomas:"Idiomas", referencias:"Referências",
+        actualidad:"Atualmente", meses:["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+        tip:"Para salvar: toque em <b>Baixar PDF</b> e escolha <b>“Salvar como PDF”</b>.", volver:"← Voltar ao site", bajar:"Baixar PDF" }
+};
+const L = (() => {
+  const q = new URLSearchParams(location.search).get("lang"); if (UI[q]) return q;
+  const s = localStorage.getItem("idioma"); if (UI[s]) return s;
+  const n = (navigator.language || "es").slice(0, 2); return UI[n] ? n : "es";
+})();
+const T = UI[L];
+// Texto traducido de un dato, o el español si no hay traducción
+const t = (o, k) => (o && o[L] && o[L][k]) || (o && o[k]) || "";
+
 (async () => {
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = T[el.dataset.i18n]);
+  document.getElementById("tip").innerHTML = T.tip;
+  document.getElementById("volver").textContent = T.volver;
+  document.getElementById("volver").href = `/?lang=${L}`;
+  document.getElementById("bajar").textContent = T.bajar;
+  document.querySelectorAll("#langsw button").forEach(b => {
+    b.classList.toggle("on", b.dataset.l === L);
+    b.onclick = () => { localStorage.setItem("idioma", b.dataset.l); location.search = "?lang=" + b.dataset.l; };
+  });
   const get = f => fetch(`/datos/${f}.json`, {cache: "no-cache"}).then(r => r.json());
   const [G, X, F, E] = await Promise.all(["general", "experiencia", "formacion", "extra"].map(get));
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const MES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
-  const fmt = v => { const [y,m] = String(v || "").slice(0,7).split("-"); return `${MES[+m-1]} ${y}`; };
+  const fmt = v => { const [y,m] = String(v || "").slice(0,7).split("-"); return `${T.meses[+m-1]} ${y}`; };
   const C = G.contacto || {};
 
   document.title = `CV - ${G.nombre}`;
   $("foto").src = G.foto; $("foto").alt = G.nombre;
-  $("nombre").textContent = G.nombre; $("rol").textContent = G.rol; $("subtitulo").textContent = G.subtitulo;
+  $("nombre").textContent = G.nombre; $("rol").textContent = t(G, "rol"); $("subtitulo").textContent = t(G, "subtitulo");
 
   const ic = {
     tel: '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>',
@@ -142,28 +175,28 @@
 
   const cap = '<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/></svg>';
   $("edu").innerHTML = (F.educacion || []).map(e =>
-    `<div class="edu"><span class="cap">${cap}</span><div><b>${esc(e.titulo)}</b><span>${esc(e.lugar)}<br>${esc(e.fecha)}</span></div></div>`).join("");
+    `<div class="edu"><span class="cap">${cap}</span><div><b>${esc(t(e, "titulo"))}</b><span>${esc(t(e, "lugar"))}<br>${esc(t(e, "fecha"))}</span></div></div>`).join("");
   $("cursos").innerHTML = (F.cursos || []).map(c =>
-    `<li><b>${esc(c.titulo)}</b>${esc(c.lugar)}<br>${esc(c.fecha)}</li>`).join("");
+    `<li><b>${esc(t(c, "titulo"))}</b>${esc(t(c, "lugar"))}<br>${esc(t(c, "fecha"))}</li>`).join("");
 
   // Orden cronológico: de lo más viejo a lo más nuevo
   const jobs = [...(X.experiencia || [])].sort((a,b) => String(a.desde).localeCompare(String(b.desde)));
   $("timeline").innerHTML = jobs.map(j => `
     <div class="job">
-      <div class="top"><span class="t">${esc(j.puesto)}</span><span class="d">${fmt(j.desde)} – ${j.actual || !j.hasta ? "Actualidad" : fmt(j.hasta)}</span></div>
-      <div class="o">${esc(j.lugar)}</div>
-      ${j.detalle ? `<div class="x">${esc(j.detalle)}</div>` : ""}
-      ${j.logro ? `<div class="x"><b>${esc(j.logro)}</b></div>` : ""}
+      <div class="top"><span class="t">${esc(t(j, "puesto"))}</span><span class="d">${fmt(j.desde)} – ${j.actual || !j.hasta ? T.actualidad : fmt(j.hasta)}</span></div>
+      <div class="o">${esc(t(j, "lugar"))}</div>
+      ${j.detalle ? `<div class="x">${esc(t(j, "detalle"))}</div>` : ""}
+      ${j.logro ? `<div class="x"><b>${esc(t(j, "logro"))}</b></div>` : ""}
     </div>`).join("");
 
   // En el CV no se muestra el idioma nativo (se sobreentiende)
   $("idiomas").innerHTML = (E.idiomas || []).filter(l => !/nativo/i.test(l.nivel)).map(l => {
-    const [nivel, ...resto] = String(l.nivel).split("·");
-    return `<p><b>${esc(l.idioma)} – ${esc(nivel.trim())}</b>${resto.length ? `<span>${esc(resto.join("·").trim())}</span>` : ""}</p>`;
+    const [nivel, ...resto] = String(t(l, "nivel")).split("·");
+    return `<p><b>${esc(t(l, "idioma"))} – ${esc(nivel.trim())}</b>${resto.length ? `<span>${esc(resto.join("·").trim())}</span>` : ""}</p>`;
   }).join("");
   const per = '<svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>';
   $("refs").innerHTML = (E.referencias || []).map(r =>
-    `<li>${per}<div><b>${esc(r.nombre)}</b>${esc(r.rol)}${r.lugar ? "<br>" + esc(r.lugar) : ""}${r.telefono ? "<br>" + esc(r.telefono) : ""}</div></li>`).join("");
+    `<li>${per}<div><b>${esc(r.nombre)}</b>${esc(t(r, "rol"))}${r.lugar ? "<br>" + esc(t(r, "lugar")) : ""}${r.telefono ? "<br>" + esc(r.telefono) : ""}</div></li>`).join("");
 
   // Si con muchos datos no entra en una hoja, achica esa columna hasta que entre.
   await document.fonts.ready;
