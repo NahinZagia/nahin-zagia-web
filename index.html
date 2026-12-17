@@ -211,7 +211,6 @@
   <div class="wrap">
     <div class="ph rv"><img id="foto" alt=""></div>
     <div class="rv">
-      <div class="kicker"><span class="dot"></span><span id="kicker"></span></div>
       <h1 id="nombre"></h1>
       <div class="role" id="rol"></div>
       <div class="sub" id="subtitulo"></div>
@@ -298,8 +297,6 @@
   document.title = `${D.nombre} · ${D.rol}`;
   $("foto").src = D.foto; $("foto").alt = D.nombre;
   $("nombre").textContent = D.nombre; $("rol").textContent = D.rol; $("subtitulo").textContent = D.subtitulo;
-  const actual = [...D.experiencia].filter(e => e.actual).sort((a,b) => String(b.desde).localeCompare(String(a.desde)))[0];
-  $("kicker").textContent = actual ? `Actualmente en ${actual.lugar.split("·")[0].trim()}` : D.contacto.ciudad;
   $("stats").innerHTML = D.destacados.map(s => `<div class="stat rv"><b>${esc(s.numero)}</b><span>${esc(s.texto)}</span></div>`).join("");
   $("perfilTxt").textContent = D.perfil;
   $("specs").innerHTML = (D.especialidades || []).map(s => `<span>${esc(s)}</span>`).join("");
